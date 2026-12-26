@@ -125,7 +125,47 @@ body:has(dialog[open]){overflow:hidden}
 .work[aria-pressed=true]{color:var(--wine)}
 .work[aria-pressed=true] .photo{outline:2px solid var(--wine);outline-offset:2px}
 .work[aria-pressed=true] .photo:after{content:'✓';position:absolute;bottom:7px;right:6px;background:white;color:var(--wine);width:23px;height:23px;border-radius:100%;line-height:23px;font-size:13px;font-weight:700}
-#trust{display:block;width:100%;margin-top:5px;border-radius:12px;min-height:48px}
+#trust{display:block;width:100%;margin-top:10px;border-radius:12px;min-height:48px}
+/* Шаг 3: два простых выбора */
+.qBlock{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.qBlock:last-of-type{border-bottom:0;margin-bottom:8px;padding-bottom:4px}
+.qTitle{font-size:16px;font-weight:600;margin:0 0 3px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.qNum{width:22px;height:22px;min-width:22px;border-radius:999px;background:var(--wine);color:#fff;font-size:12px;display:inline-grid;place-items:center;font-weight:700}
+.qHint{font-size:13.5px;color:var(--quiet);margin:0 0 11px!important}
+.vsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.vsCard{position:relative;border:1.5px solid var(--line);border-radius:14px;background:#fffefa;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;min-height:0}
+.vsCard[aria-pressed=true]{border-color:var(--wine);background:#fdf5f3;box-shadow:0 0 0 1.5px rgba(113,56,61,.18)}
+.vsPhotoWrap{position:relative;width:100%;aspect-ratio:124/92;background:#141211}
+.vsPhoto{display:block;width:100%;height:100%;background-color:#141211;background-repeat:no-repeat;background-position:center;background-size:contain}
+.vsZoomBtn{position:absolute;bottom:5px;right:5px;min-height:26px;min-width:26px;width:26px;height:26px;padding:0;border-radius:999px;background:rgba(24,20,18,.72);color:#fff;font-size:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3)}
+.vsZoomBtn:hover{background:rgba(113,56,61,.92)}
+.vsCap{padding:10px 10px 11px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vsCapRow{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.vsCap b{font-size:14.5px;font-weight:600;line-height:1.2;color:var(--ink)}
+.vsCap small{font-size:12px;color:var(--quiet);line-height:1.35;display:block}
+.vsChk{width:19px;height:19px;min-width:19px;border-radius:999px;border:1.5px solid #cbbeb8;display:grid;place-items:center;font-size:11px;font-weight:700;color:transparent;line-height:1}
+.vsCard[aria-pressed=true] .vsChk{background:var(--wine);border-color:var(--wine);color:#fff}
+.caseBox{height:76px;width:100%;display:grid;place-items:center;background:#1a1715;color:#f7f2ec;font:600 27px/1 var(--serif);letter-spacing:.01em}
+.caseBox.caps{letter-spacing:.08em;font-size:24px}
+/* Шаг 4: аккордеон */
+.accList{display:flex;flex-direction:column;gap:10px}
+.accItem{border:1px solid var(--line);border-radius:14px;background:#fffefa;overflow:hidden}
+.accItem.open{border-color:#cfa2a7;box-shadow:0 2px 10px rgba(113,56,61,.06)}
+.accHead{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px;text-align:left}
+.accHead b{font-size:16px;font-weight:600;display:block;color:var(--ink)}
+.accHead small{font-size:13px;color:var(--quiet);display:block;margin-top:2px;line-height:1.3}
+.accHead small.done{color:var(--wine);font-weight:600}
+.accChev{font-size:20px;color:var(--wine);font-weight:500;line-height:1;transition:transform .18s}
+.accItem.open .accChev{transform:rotate(90deg)}
+.accBody{padding:12px 14px 15px;border-top:1px solid #f0ebe5}
+.accOwn{border-top:1px dashed var(--line);margin-top:14px;padding-top:2px}
+.accOwn summary{padding:12px 0;font-size:14.5px;font-weight:500;color:var(--ink)}
+.accOwn .field{margin-top:2px}
+.accBody .houses{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.accBody .houses button{padding-inline:6px;border-radius:12px}
+.accBody .houses button:last-child{grid-column:1/-1}
+.tipBox{margin-top:14px;padding:12px 14px;border:1px solid #e2d1cd;border-left:3px solid var(--wine);border-radius:12px;background:#f8f2ee;color:var(--ink);font-size:13.5px;line-height:1.45}
+#two .primary{margin-top:12px}
 input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffefa;padding:12px 14px;resize:vertical;font-size:max(1rem,1em);min-width:0;min-height:48px}
 input::placeholder,textarea::placeholder{color:#837b75}
 input:user-invalid,textarea:user-invalid{border-color:#9e3d44}
@@ -178,15 +218,10 @@ details .field{margin-top:6px}
   .intro:has(#recipient:not([hidden])) .greeting{display:none}
   .intro:has(#recipient:not([hidden])) h1{margin-top:18px}
   .intro:has(#recipient:not([hidden])) .cover{max-width:0}
-  #two h1{font-size:clamp(21px,6.6vw,27px)}
-  #two p{font-size:15px;margin:8px 0 12px}
+  #two h1{font-size:clamp(22px,6.8vw,28px)}
+  #two p{font-size:14.5px;margin:8px 0 14px}
   main:has(#two:not([hidden])) header{height:60px}
   main:has(#two:not([hidden])) .track{margin-bottom:16px}
-  #two .works{gap:16px 8px}
-  #two .work{font-size:clamp(12px,3.48vw,14px);gap:7px}
-  #two .work[aria-pressed=true] .photo:after{width:19px;height:19px;line-height:19px;bottom:4px;right:4px}
-  #two #zoom{margin:8px auto 0}
-  #two #trust{margin-top:0}
   .intro .cover{max-width:clamp(130px,calc(75svh - 317px),356px)}
 }
 @media(min-width:800px){
@@ -197,11 +232,8 @@ details .field{margin-top:6px}
   .intro h1{font-size:clamp(26px,3.2vw,34px)}
   .intro .cover{max-width:min(410px,54svh);border-radius:20px}
   #recipient{margin:22px 0}
-  main:has(#two:not([hidden])){width:min(92vw,790px)}
-  .works{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #two #trust,#two .primary{max-width:466px;margin-inline:auto}
-  #two{text-align:center}
-  #why{justify-content:center}
+  main:has(#two:not([hidden])){width:min(92vw,540px)}
+  #two #trust,#two .primary{max-width:100%;margin-inline:auto}
   .intro .greeting{margin:0 auto 40px}
   .intro .greeting .hello{font-size:clamp(21px,2.05vw,26px)}
   .intro .greeting .welcome{font-size:clamp(18px,1.6vw,21px);margin-top:16px;max-width:100%;line-height:1.52}
@@ -258,35 +290,70 @@ details .field{margin-top:6px}
 <button type="button" class="primary" id="fromWords">Дальше</button>
 </section>
 
-<section hidden id="two" aria-label="Шаг 3: примеры работ">
-<h1 tabindex="-1">Какое исполнение ближе?</h1>
-<p>Посмотрите, как вышиты буквы и детали. Можно выбрать несколько работ.</p>
-<div class="works" id="works"></div>
-<button type="button" id="zoom">Рассмотреть крупнее</button>
-<dialog id="gallery" closedby="any" aria-label="Мои вышивки">
+<section hidden id="two" aria-label="Шаг 3: стиль вышивки">
+<h1 tabindex="-1">Какой стиль вышивки ближе?</h1>
+<p>Ответьте на 2 коротких вопроса.</p>
+
+<div class="qBlock">
+  <div class="qTitle"><span class="qNum">1</span> Цвета и свобода рисунка</div>
+  <p class="qHint">Сдержанно внутри букв или ярко с деталями вокруг?</p>
+  <div class="vsGrid" id="styleGrid">
+    <div class="vsCard" role="button" tabindex="0" data-style="Спокойная" aria-pressed="false">
+      <div class="vsPhotoWrap">
+        <span class="vsPhoto" id="calmPhoto"></span>
+        <button type="button" class="vsZoomBtn" data-zoom="calm" aria-label="Увеличить фото: Спокойная">⤢</button>
+      </div>
+      <div class="vsCap">
+        <div class="vsCapRow"><b>Спокойная</b><span class="vsChk" aria-hidden="true">✓</span></div>
+        <small>Сдержанная гамма, все детали внутри букв</small>
+      </div>
+    </div>
+    <div class="vsCard" role="button" tabindex="0" data-style="Яркая" aria-pressed="false">
+      <div class="vsPhotoWrap">
+        <span class="vsPhoto" id="brightPhoto"></span>
+        <button type="button" class="vsZoomBtn" data-zoom="bright" aria-label="Увеличить фото: Яркая">⤢</button>
+      </div>
+      <div class="vsCap">
+        <div class="vsCapRow"><b>Яркая</b><span class="vsChk" aria-hidden="true">✓</span></div>
+        <small>Более яркие цвета, детали вылетают из букв. В окружении можно добавить звёзды, свечи по вашему желанию</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="qBlock">
+  <div class="qTitle"><span class="qNum">2</span> Как написать слово</div>
+  <p class="qHint">Первая заглавная или все заглавные?</p>
+  <div class="vsGrid" id="caseGrid">
+    <button type="button" class="vsCard" data-case="Первая заглавная" aria-pressed="false">
+      <div class="caseBox" id="caseTitle">Всегда</div>
+      <div class="vsCap">
+        <div class="vsCapRow"><b>Первая заглавная</b><span class="vsChk" aria-hidden="true">✓</span></div>
+      </div>
+    </button>
+    <button type="button" class="vsCard" data-case="Все заглавные" aria-pressed="false">
+      <div class="caseBox caps" id="caseCaps">ВСЕГДА</div>
+      <div class="vsCap">
+        <div class="vsCapRow"><b>Все заглавные</b><span class="vsChk" aria-hidden="true">✓</span></div>
+      </div>
+    </button>
+  </div>
+</div>
+
+<dialog id="gallery" closedby="any" aria-label="Пример вышивки">
 <div class="top"><span id="caption"></span><button type="button" id="dismiss" aria-label="Закрыть">×</button></div>
 <div id="full" role="img"></div>
 <div class="bottom"><button type="button" id="prev" class="choice">Назад</button><button type="button" id="choose" class="primary">Выбрать</button><button type="button" id="nextPhoto" class="choice">Далее</button></div>
 </dialog>
 <button type="button" class="other" id="trust" aria-pressed="false">На ваш вкус</button>
-<div id="whyBlock" hidden><h2>Что особенно понравилось?</h2><div class="chips" id="why"></div></div>
 <button type="button" class="primary" id="next2">Дальше</button>
 </section>
 
 <section hidden id="three" aria-label="Шаг 4: сюжеты в буквах">
 <h1 tabindex="-1">Что вышить в буквах?</h1>
-<p id="motifHelp">Можно выбрать несколько вариантов в разных разделах.</p>
-<div class="tabs" id="tabs" role="tablist" aria-label="Разделы"></div>
-<div id="choicesPanel">
-<div class="chips" id="motif"></div>
-<details id="personal"><summary>Мой вариант</summary>
-<label class="field" for="ownMotif" id="ownLabel"></label>
-<textarea id="ownMotif" rows="2" maxlength="190"></textarea>
-</details></div>
-<div id="notesPanel" hidden>
-<label class="field" for="note">Что ещё мне важно знать?</label>
-<textarea id="note" rows="4" maxlength="500" placeholder="Что обязательно вышить, а что лучше не добавлять?"></textarea>
-</div>
+<p id="motifHelp">Нажимайте на каждый пункт по очереди.</p>
+<div class="accList" id="accList"></div>
+<div class="tipBox">Если вам понравились какие-то определённые детали в моих вышивках — пришлите, пожалуйста, скриншоты в личку.</div>
 <button type="button" class="primary" id="next3">Дальше</button>
 </section>
 
@@ -306,7 +373,6 @@ details .field{margin-top:6px}
 <section hidden id="five" aria-label="Анкета отправлена">
 <div class="heart" role="img" aria-label="Вышитое сердечко с Хогвартсом и совой, которая несёт письмо"></div>
 <h1 tabindex="-1">Спасибо за ответы!</h1>
-<p>Я напишу вам, чтобы обсудить детали. Дементоров тут не будет ✨</p>
 </section>
 <noscript>Для выбора ответов включите JavaScript или просто напишите мне в чате, кому нужна вышивка и что на ней хочется увидеть.</noscript>
 </main>
@@ -330,16 +396,24 @@ details .field{margin-top:6px}
 const $ = id => document.getElementById(id);
 const screens = [...document.querySelectorAll('section')];
 const inviteToken = document.body.dataset.invite || '';
-let step = 0, gift = false, category = 'Герои';
+let step = 0, gift = false, openAcc = 'Герои';
 const formOpenedAt = Date.now();
+let pickedStyle = ''; // 'Спокойная' | 'Яркая' | ''
+let pickedCase = '';  // 'Первая заглавная' | 'Все заглавные' | ''
+let noteVal = '';
 
-const items = ['№ 1 · Always','№ 2 · Always','№ 3 · Always','№ 4 · Всегда','№ 5 · Всегда','№ 6 · Всегда'];
 const motifs = {
   'Герои': ['Гарри','Рон','Гермиона','Драко','Полумна','Снейп','Хагрид','Добби','Сириус','Макгонагалл','Букля','Дамблдор'],
   'Детали': ['Хогвартс','Хогвартс-экспресс','Закатное небо','Снитч','Патронус Гарри','Снейп и лань','Дары Смерти','Карта Мародёров','Палочка','Маховик времени'],
   'Факультет': ['Гриффиндор','Слизерин','Когтевран','Пуффендуй','Не знаю']
 };
-const data = { inscription: [], works: [], why: [], motif: [], time: [] };
+const accOrder = [
+  { key: 'Герои', title: '1. Герои' },
+  { key: 'Детали', title: '2. Детали и фон' },
+  { key: 'Факультет', title: '3. Факультет' },
+  { key: 'Пожелания', title: '4. Особые пожелания' }
+];
+const data = { inscription: [], motif: [], time: [] };
 const customOption = 'Мой вариант';
 const otherText = {
   'Герои': ['Кого ещё вышить?', 'Например, Фреда и Джорджа'],
@@ -349,9 +423,38 @@ const otherText = {
 const own = {};
 const choices = {
   inscription: ['После стольких лет? Всегда', 'After all this time? Always', 'HP (girl / boy)', customOption],
-  why: ['Сюжеты в буквах', 'Цвета', 'Любимая фраза', 'Мелкие детали', 'Портреты', 'Форма букв'],
   time: ['Не спешу', 'К определённой дате']
 };
+
+function isEnglishMode() {
+  const ins = data.inscription[0] || '';
+  if (ins.indexOf('Always') !== -1) return true;
+  if (ins.indexOf('Всегда') !== -1) return false;
+  if (ins === customOption) {
+    const cw = $('customText').value.trim();
+    if (cw && /[a-zA-Z]/.test(cw) && !/[а-яА-ЯёЁ]/.test(cw)) return true;
+  }
+  return false;
+}
+
+function activeStyleWorkIndices() {
+  // Always: work0 (calm) / work2 (bright). Всегда: work4 (calm) / work5 (bright).
+  return isEnglishMode() ? { calm: 0, bright: 2, word: 'Always' } : { calm: 4, bright: 5, word: 'Всегда' };
+}
+
+function syncStep3Preview() {
+  const m = activeStyleWorkIndices();
+  $('calmPhoto').style.backgroundImage = 'var(--work' + m.calm + ')';
+  $('brightPhoto').style.backgroundImage = 'var(--work' + m.bright + ')';
+  $('caseTitle').textContent = m.word;
+  $('caseCaps').textContent = m.word.toUpperCase();
+  for (const el of $('styleGrid').children) {
+    el.setAttribute('aria-pressed', String(el.dataset.style === pickedStyle));
+  }
+  for (const el of $('caseGrid').children) {
+    el.setAttribute('aria-pressed', String(el.dataset.case === pickedCase));
+  }
+}
 
 function flag(el, v) { el.setAttribute('aria-pressed', String(Boolean(v))); }
 function button(parent, label, cls, handler) {
@@ -361,25 +464,14 @@ function button(parent, label, cls, handler) {
 }
 function fill(key, values, single) {
   const box = $(key); box.textContent = '';
-  values.forEach((value, i) => {
-    const b = button(key, value, key === 'works' ? 'work' : 'choice', () => {
-      if (key === 'works') flag($('trust'), false);
+  values.forEach(value => {
+    const b = button(key, value, 'choice', () => {
       const on = data[key].includes(value);
       if (single) data[key] = [];
-      if (key === 'motif' && category === 'Факультет') {
-        data[key] = data[key].filter(x => !motifs[category].includes(x));
-        if (!on) { own[category] = ''; $('ownMotif').value = ''; $('personal').open = false; }
-      }
       if (!on) data[key].push(value); else data[key] = data[key].filter(v => v !== value);
       refresh(key);
     });
     b.dataset.value = value;
-    if (key === 'works') {
-      const frame = document.createElement('span');
-      frame.className = 'photo';
-      frame.style.backgroundImage = 'var(--work' + i + ')';
-      b.prepend(frame);
-    }
   });
   paint(key);
 }
@@ -394,77 +486,195 @@ function refresh(key) {
     $('customText').disabled = !custom;
     $('customText').setCustomValidity('');
     if (custom) $('customText').focus();
-  }
-  if (key === 'works') {
-    $('whyBlock').hidden = !data.works.length;
-    if (!data.works.length) { data.why = []; paint('why'); }
+    syncStep3Preview();
   }
   if (key === 'time') {
     $('dateBox').hidden = !data.time.includes('К определённой дате');
   }
-  if (key === 'motif') markTabs();
 }
 function selections(name) {
   const picked = data.motif.filter(x => motifs[name].includes(x));
   if (own[name] && own[name].trim()) picked.push(own[name].trim());
   return picked;
 }
-function markTabs() {
-  for (const b of $('tabs').children) {
-    const name = b.textContent;
-    const count = name === 'Пожелания' ? Number(Boolean($('note').value.trim())) : selections(name).length;
-    b.setAttribute('aria-selected', String(name === category));
-    b.classList.toggle('filled', count > 0);
-    b.setAttribute('aria-label', count ? name + ', выбрано ' + count : name);
+
+function accSummaryText(key) {
+  if (key === 'Пожелания') {
+    return noteVal.trim() ? '✓ Заполнено' : 'Необязательно';
   }
+  const sel = selections(key);
+  if (!sel.length) return 'Пока не выбрано';
+  if (sel.length <= 2) return '✓ Выбрано: ' + sel.join(', ');
+  return '✓ Выбрано: ' + sel.slice(0, 2).join(', ') + ' и ещё ' + (sel.length - 2);
 }
-function browse(name) {
-  category = name;
-  markTabs();
-  const notes = name === 'Пожелания';
-  $('choicesPanel').hidden = notes;
-  $('notesPanel').hidden = !notes;
-  if (notes) return;
-  $('motif').classList.toggle('houses', name === 'Факультет');
-  fill('motif', motifs[category], false);
-  $('ownLabel').textContent = otherText[name][0];
-  $('ownMotif').placeholder = otherText[name][1];
-  $('ownMotif').value = own[name] || '';
-  $('personal').open = Boolean(own[name] && own[name].trim());
+
+function renderAccordion() {
+  const host = $('accList');
+  host.textContent = '';
+  accOrder.forEach(sec => {
+    const isOpen = openAcc === sec.key;
+    const item = document.createElement('div');
+    item.className = 'accItem' + (isOpen ? ' open' : '');
+
+    const head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'accHead';
+    head.setAttribute('aria-expanded', String(isOpen));
+    const left = document.createElement('div');
+    const titleEl = document.createElement('b');
+    titleEl.textContent = sec.title;
+    const subEl = document.createElement('small');
+    const sum = accSummaryText(sec.key);
+    subEl.textContent = sum;
+    if (sum.startsWith('✓')) subEl.className = 'done';
+    left.append(titleEl, subEl);
+    const chev = document.createElement('span');
+    chev.className = 'accChev';
+    chev.setAttribute('aria-hidden', 'true');
+    chev.textContent = '›';
+    head.append(left, chev);
+    head.onclick = () => {
+      openAcc = (openAcc === sec.key) ? '' : sec.key;
+      renderAccordion();
+    };
+    item.append(head);
+
+    if (isOpen) {
+      const body = document.createElement('div');
+      body.className = 'accBody';
+      if (sec.key === 'Пожелания') {
+        const lbl = document.createElement('label');
+        lbl.className = 'field';
+        lbl.style.marginTop = '0';
+        lbl.htmlFor = 'note';
+        lbl.textContent = 'Что ещё мне важно знать?';
+        const ta = document.createElement('textarea');
+        ta.id = 'note';
+        ta.rows = 4;
+        ta.maxLength = 500;
+        ta.placeholder = 'Что обязательно вышить, а что лучше не добавлять?';
+        ta.value = noteVal;
+        ta.oninput = () => {
+          noteVal = ta.value;
+          const s = accSummaryText('Пожелания');
+          subEl.textContent = s;
+          subEl.className = s.startsWith('✓') ? 'done' : '';
+        };
+        body.append(lbl, ta);
+      } else {
+        const chips = document.createElement('div');
+        chips.className = 'chips' + (sec.key === 'Факультет' ? ' houses' : '');
+        motifs[sec.key].forEach(val => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice';
+          b.textContent = val;
+          b.setAttribute('aria-pressed', String(data.motif.includes(val)));
+          b.onclick = () => {
+            const on = data.motif.includes(val);
+            if (sec.key === 'Факультет') {
+              data.motif = data.motif.filter(x => !motifs[sec.key].includes(x));
+              if (!on) own[sec.key] = '';
+            }
+            if (!on) data.motif.push(val); else data.motif = data.motif.filter(v => v !== val);
+            renderAccordion();
+          };
+          chips.append(b);
+        });
+        body.append(chips);
+
+        const det = document.createElement('details');
+        det.className = 'accOwn';
+        if (own[sec.key] && own[sec.key].trim()) det.open = true;
+        const sm = document.createElement('summary');
+        sm.textContent = 'Мой вариант';
+        const lbl = document.createElement('label');
+        lbl.className = 'field';
+        lbl.textContent = otherText[sec.key][0];
+        const ta = document.createElement('textarea');
+        ta.rows = 2;
+        ta.maxLength = 190;
+        ta.placeholder = otherText[sec.key][1];
+        ta.value = own[sec.key] || '';
+        ta.oninput = () => {
+          own[sec.key] = ta.value;
+          if (sec.key === 'Факультет' && own[sec.key].trim()) {
+            data.motif = data.motif.filter(x => !motifs[sec.key].includes(x));
+            for (const cb of chips.children) cb.setAttribute('aria-pressed', 'false');
+          }
+          const s = accSummaryText(sec.key);
+          subEl.textContent = s;
+          subEl.className = s.startsWith('✓') ? 'done' : '';
+        };
+        det.append(sm, lbl, ta);
+        body.append(det);
+      }
+      item.append(body);
+    }
+    host.append(item);
+  });
 }
-$('ownMotif').oninput = () => {
-  own[category] = $('ownMotif').value;
-  if (category === 'Факультет' && own[category].trim()) {
-    data.motif = data.motif.filter(x => !motifs[category].includes(x));
-    paint('motif');
-  }
-  markTabs();
-};
 
 Object.keys(choices).forEach(k => fill(k, choices[k], ['inscription', 'time'].includes(k)));
-fill('works', items, false);
+syncStep3Preview();
 
-// Lightbox для просмотра работ крупнее
-let photoIndex = 0;
-function viewWork(index) {
-  photoIndex = (index + items.length) % items.length;
-  const label = items[photoIndex], on = data.works.includes(label);
-  $('caption').textContent = label;
-  $('full').style.backgroundImage = 'var(--work' + photoIndex + ')';
+// Выбор стиля и регистра на шаге 3
+function toggleStyleCard(val) {
+  pickedStyle = (pickedStyle === val) ? '' : val;
+  if (pickedStyle) flag($('trust'), false);
+  syncStep3Preview();
+}
+for (const card of $('styleGrid').children) {
+  card.onclick = e => {
+    if (e.target.closest('.vsZoomBtn')) return;
+    toggleStyleCard(card.dataset.style);
+  };
+  card.onkeydown = e => {
+    if (e.target.closest('.vsZoomBtn')) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStyleCard(card.dataset.style); }
+  };
+}
+for (const card of $('caseGrid').children) {
+  card.onclick = () => {
+    const val = card.dataset.case;
+    pickedCase = (pickedCase === val) ? '' : val;
+    if (pickedCase) flag($('trust'), false);
+    syncStep3Preview();
+  };
+}
+
+// Lightbox для увеличения фото (Спокойная / Яркая)
+let zoomWhich = 'calm';
+function viewWork(which) {
+  zoomWhich = which;
+  const m = activeStyleWorkIndices();
+  const idx = which === 'bright' ? m.bright : m.calm;
+  const label = which === 'bright' ? 'Яркая' : 'Спокойная';
+  const on = pickedStyle === label;
+  $('caption').textContent = label + ' · ' + m.word;
+  $('full').style.backgroundImage = 'var(--work' + idx + ')';
   $('full').setAttribute('aria-label', label);
   $('choose').textContent = on ? 'Выбрано ✓' : 'Выбрать';
   flag($('choose'), on);
 }
-$('zoom').onclick = () => { viewWork(Math.max(0, items.indexOf(data.works[0]))); $('gallery').showModal(); };
+document.querySelectorAll('.vsZoomBtn').forEach(btn => {
+  btn.onclick = e => {
+    e.stopPropagation();
+    viewWork(btn.dataset.zoom);
+    $('gallery').showModal();
+  };
+});
 $('dismiss').onclick = () => $('gallery').close();
-$('prev').onclick = () => viewWork(photoIndex - 1);
-$('nextPhoto').onclick = () => viewWork(photoIndex + 1);
-$('choose').onclick = () => { $('works').children[photoIndex].click(); viewWork(photoIndex); };
-$('gallery').onkeydown = e => {
-  if (e.key === 'ArrowLeft') viewWork(photoIndex - 1);
-  if (e.key === 'ArrowRight') viewWork(photoIndex + 1);
+$('prev').onclick = $('nextPhoto').onclick = () => viewWork(zoomWhich === 'calm' ? 'bright' : 'calm');
+$('choose').onclick = () => {
+  pickedStyle = zoomWhich === 'bright' ? 'Яркая' : 'Спокойная';
+  flag($('trust'), false);
+  syncStep3Preview();
+  viewWork(zoomWhich);
 };
-// Fallback для light-dismiss в Safari (где <dialog closedby="any"> ещё не поддерживается)
+$('gallery').onkeydown = e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') viewWork(zoomWhich === 'calm' ? 'bright' : 'calm');
+};
 if (!('closedBy' in HTMLDialogElement.prototype)) {
   $('gallery').addEventListener('click', event => {
     const dlg = $('gallery');
@@ -475,12 +685,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   });
 }
 
-$('note').oninput = markTabs;
-for (const name of [...Object.keys(motifs), 'Пожелания']) {
-  const tb = button('tabs', name, 'tab', () => browse(name));
-  tb.setAttribute('role', 'tab');
-}
-browse(category);
+renderAccordion();
 
 function chooseGift(v) {
   gift = v; flag($('me'), !v); flag($('gift'), v);
@@ -507,8 +712,9 @@ $('fromWords').onclick = () => {
 $('customText').oninput = () => { $('customText').setCustomValidity(''); $('customText').removeAttribute('aria-invalid'); };
 $('customText').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('fromWords').click(); } };
 $('trust').onclick = () => {
-  flag($('trust'), $('trust').getAttribute('aria-pressed') !== 'true');
-  data.works = []; refresh('works');
+  const next = $('trust').getAttribute('aria-pressed') !== 'true';
+  flag($('trust'), next);
+  if (next) { pickedStyle = ''; pickedCase = ''; syncStep3Preview(); }
 };
 
 function show(n, focus) {
@@ -518,10 +724,12 @@ function show(n, focus) {
   $('back').hidden = !n; $('space').hidden = Boolean(n);
   $('count').innerHTML = n === screens.length - 1 ? 'Готово' : '<b>0' + (n + 1) + '</b> / 0' + (screens.length - 1);
   document.querySelectorAll('.track i').forEach((el, i) => el.classList.toggle('on', n >= i));
+  if (n === 2) syncStep3Preview();
   if (n === 3) {
     $('motifHelp').textContent = gift
-      ? 'Выберите то, что любит получатель подарка. Если не знаете, нажмите «Дальше».'
-      : 'Можно выбрать несколько вариантов в разных разделах.';
+      ? 'Нажимайте на каждый пункт — выберите то, что любит получатель подарка.'
+      : 'Нажимайте на каждый пункт по очереди.';
+    renderAccordion();
   }
   if (n === 5) { $('back').hidden = true; $('space').hidden = false; }
   if (focus) screens[n].querySelector('h1').focus({ preventScroll: true });
@@ -569,12 +777,14 @@ function answers() {
     to: gift ? (recipient || 'В подарок') : 'Для себя',
     gift: gift,
     word: data.inscription[0] === customOption ? $('customText').value.trim() : (data.inscription[0] || ''),
-    style: $('trust').getAttribute('aria-pressed') === 'true' ? 'На ваш вкус' : data.works.join(', '),
-    why: data.why.join(', '),
+    style: $('trust').getAttribute('aria-pressed') === 'true'
+      ? 'На ваш вкус'
+      : [pickedStyle, pickedCase].filter(Boolean).join(', '),
+    why: '',
     heroes: selections('Герои').join(', '),
     details: selections('Детали').join(', '),
     house: selections('Факультет').join(', '),
-    note: $('note').value.trim(),
+    note: noteVal.trim(),
     timing: data.time[0] || '',
     due: data.time.includes('К определённой дате') ? $('date').value : '',
     website: $('website').value,
