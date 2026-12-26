@@ -1,0 +1,6 @@
+*.gs
+*.csv
+*.txt
+!robots.txt
+*.json
+!manifest.json

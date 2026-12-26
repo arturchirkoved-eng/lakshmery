@@ -1,0 +1,20 @@
+{
+  "name": "Lakshmery · Заказы",
+  "short_name": "Lakshmery",
+  "start_url": "./studio.html",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#71383d",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
