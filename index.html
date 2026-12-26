@@ -331,11 +331,12 @@ const $ = id => document.getElementById(id);
 const screens = [...document.querySelectorAll('section')];
 const inviteToken = document.body.dataset.invite || '';
 let step = 0, gift = false, category = 'Герои';
+const formOpenedAt = Date.now();
 
 const items = ['№ 1 · Always','№ 2 · Always','№ 3 · Always','№ 4 · Всегда','№ 5 · Всегда','№ 6 · Всегда'];
 const motifs = {
   'Герои': ['Гарри','Рон','Гермиона','Драко','Полумна','Снейп','Хагрид','Добби','Сириус','Макгонагалл','Букля','Дамблдор'],
-  'Детали': ['Хогвартс','Хогвартс-экспресс','Снитч','Патронус Гарри','Снейп и лань','Дары Смерти','Карта Мародёров','Палочка','Маховик времени'],
+  'Детали': ['Хогвартс','Хогвартс-экспресс','Закатное небо','Снитч','Патронус Гарри','Снейп и лань','Дары Смерти','Карта Мародёров','Палочка','Маховик времени'],
   'Факультет': ['Гриффиндор','Слизерин','Когтевран','Пуффендуй','Не знаю']
 };
 const data = { inscription: [], works: [], why: [], motif: [], time: [] };
@@ -577,6 +578,7 @@ function answers() {
     timing: data.time[0] || '',
     due: data.time.includes('К определённой дате') ? $('date').value : '',
     website: $('website').value,
+    openedAt: formOpenedAt,
     invite: inviteToken
   };
 }
@@ -598,6 +600,9 @@ function handleSubmitError(code) {
     unlockFields();
     $('date').setAttribute('aria-invalid', 'true');
     $('date').focus();
+  } else if (code === 'cooldown') {
+    res.textContent = 'Вы уже отправили анкету недавно. Если нужно что-то дополнить, напишите мне в личные сообщения.';
+    pending = null;
   } else if (code === 'busy') {
     res.textContent = 'Сейчас много заявок. Попробуйте через пару минут или напишите мне в личные сообщения.';
   } else if (code === 'denied') {

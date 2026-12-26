@@ -231,6 +231,24 @@ dd img{display:block;width:100%;max-width:190px;border-radius:8px;margin-top:7px
 [hidden],#toast:empty,#orderError:empty,#delError:empty,#copied:empty{display:none!important}
 #headTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #headTools button{padding:8px 13px}
+#bellBtn{position:relative;width:44px;min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;border-radius:11px;color:var(--ink)}
+#bellBtn svg{width:20px;height:20px;display:block}
+#bellBtn.hasUnread{border-color:#cfa2a7;background:#fcf3f4;color:var(--wine)}
+.bellBadge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#8d2430;color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;border:2px solid var(--paper);line-height:1}
+#notifActions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+#notifReadAll{min-height:36px;padding:5px 12px;font-size:13px;font-weight:600;border-color:#d4bfc1;color:var(--wine);background:#fffefa}
+.notifList{display:flex;flex-direction:column;gap:8px}
+.notifItem{width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fffefa;display:flex;align-items:flex-start;gap:10px;min-height:0}
+.notifItem.unread{background:#fdf2f3;border-color:#dfc0c3}
+.notifItem.read{opacity:.72}
+.notifItem:hover{border-color:var(--wine)}
+.notifDot{width:9px;height:9px;min-width:9px;border-radius:999px;background:var(--wine);margin-top:6px}
+.notifItem.read .notifDot{background:#c9c1b9}
+.notifBody{flex:1;min-width:0}
+.notifBody strong{font-size:14.5px;font-weight:600;color:var(--ink);display:block}
+.notifBody span{font-size:13px;color:var(--muted);display:block;margin-top:2px;overflow-wrap:break-word}
+.notifTime{font-size:12px;color:#80756e;margin-top:4px}
+.notifEmpty{color:var(--muted);font-size:14px;line-height:1.5;padding:18px 4px;text-align:center}
 .pageSwitch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:#f2eee8;margin-top:20px;max-width:100%}
 .pageBtn{min-height:38px;padding:7px 14px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .pageBtn span{font-size:12px;font-weight:700;padding:1px 7px;border-radius:12px;background:#e4ded6;color:#5a5049}
@@ -291,6 +309,7 @@ dd img{display:block;width:100%;max-width:190px;border-radius:8px;margin-top:7px
   header{padding:max(14px,env(safe-area-inset-top)) 0 14px;gap:8px;flex-wrap:wrap}
   .logo{font-size:31px}
   #headTools button{font-size:14px;padding:8px 10px}
+  #headTools #bellBtn{padding:0;width:42px;min-width:42px;min-height:42px}
   h1{font-size:36px}
   .title{margin:18px 0 14px;gap:6px;flex-wrap:wrap}
   .title div{gap:9px}
@@ -342,6 +361,10 @@ dd img{display:block;width:100%;max-width:190px;border-radius:8px;margin-top:7px
   <header>
     <div class="logo">lakshmery</div>
     <div id="headTools">
+      <button type="button" id="bellBtn" aria-label="Уведомления об анкетах" title="Новые анкеты">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="bellBadge" id="bellBadge" hidden>0</span>
+      </button>
       <button type="button" id="copy" class="primary">Ссылка клиенту</button>
       <button type="button" id="settingsBtn" aria-label="Настройки">Настройки</button>
     </div>
@@ -483,6 +506,17 @@ dd img{display:block;width:100%;max-width:190px;border-radius:8px;margin-top:7px
       <button type="button" id="delCancel">Отмена</button>
       <button type="button" id="delConfirm" class="dangerSoft">Да, удалить</button>
     </div>
+  </div>
+</dialog>
+
+<dialog id="notifsModal" closedby="any" aria-label="Уведомления об анкетах">
+  <div class="line dialogBar"><span>Новые анкеты</span><button type="button" class="close" id="dismissNotifs" aria-label="Закрыть уведомления">×</button></div>
+  <div class="inner">
+    <div id="notifActions">
+      <small id="notifHint">Непрочитанные остаются здесь, пока вы не нажмёте. Прочитанные исчезают через 24 часа.</small>
+      <button type="button" id="notifReadAll" hidden>Отметить все прочитанными</button>
+    </div>
+    <div id="notifList" class="notifList"></div>
   </div>
 </dialog>
 
@@ -2825,6 +2859,8 @@ let inviteKey = '';
 let token = '';
 let fresh = document.body.dataset.ready !== 'true';
 let orders = [];
+let notifications = [];
+let seenUnreadIds = new Set();
 let page = 'hand';
 let year = new Date().getFullYear();
 let period = year + '-' + String(new Date().getMonth() + 1).padStart(2, '0');
@@ -3086,6 +3122,20 @@ async function sync(first) {
   try {
     const res = await gasCall('studioList', token);
     orders = Array.isArray(res.orders) ? res.orders : [];
+    const nextNotifs = Array.isArray(res.notifications) ? res.notifications : [];
+    const freshUnread = nextNotifs.filter(n => !Number(n.readMs || 0) && !seenUnreadIds.has(n.id));
+    notifications = nextNotifs;
+    for (const n of notifications) {
+      if (!Number(n.readMs || 0)) seenUnreadIds.add(n.id);
+    }
+    renderBell();
+    if (freshUnread.length) {
+      const f = freshUnread[0];
+      const who = f.name || f.tag || ('№ ' + f.id);
+      $('toast').textContent = freshUnread.length === 1
+        ? ('Новая анкета: ' + who + ' — нажмите на колокольчик')
+        : ('Новых анкет: ' + freshUnread.length + ' — нажмите на колокольчик');
+    }
     if (res.webAppUrl) webAppUrl = res.webAppUrl;
     inviteKey = res.inviteKey || '';
     updateLinks();
@@ -3106,7 +3156,7 @@ async function sync(first) {
       lastMaxId = maxId;
     } else if (maxId > lastMaxId && !first) {
       const newest = orders.find(o => o.id === maxId);
-      if (newest) {
+      if (newest && !notifications.some(n => n.id === maxId && !Number(n.readMs || 0))) {
         $('toast').textContent = 'Новая заявка · ' + (newest.name || newest.tag || newest.phone || ('№ ' + newest.id)) + ' · ' + longDate(newest.due);
       }
       lastMaxId = maxId;
@@ -3627,6 +3677,91 @@ $('delConfirm').onclick = async () => {
     $('delConfirm').disabled = false; $('delConfirm').textContent = 'Удалить навсегда';
     await sync(false);
   }
+};
+
+/* ==================== УВЕДОМЛЕНИЯ ОБ АНКЕТАХ ==================== */
+function fmtRelTime(ms) {
+  if (!ms) return '';
+  const diffMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+  if (diffMin < 1) return 'только что';
+  if (diffMin < 60) return diffMin + ' мин назад';
+  const diffH = Math.floor(diffMin / 60);
+  if (diffH < 24) return diffH + ' ч назад';
+  const diffD = Math.floor(diffH / 24);
+  return diffD + ' дн. назад';
+}
+
+function renderBell() {
+  const unreadCount = notifications.filter(n => !Number(n.readMs || 0)).length;
+  const badge = $('bellBadge');
+  badge.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
+  badge.hidden = unreadCount === 0;
+  $('bellBtn').classList.toggle('hasUnread', unreadCount > 0);
+  $('bellBtn').setAttribute('aria-label', unreadCount ? ('Новые анкеты: ' + unreadCount) : 'Уведомления об анкетах');
+  if ($('notifsModal').open) renderNotifsList();
+}
+
+function renderNotifsList() {
+  const box = $('notifList');
+  box.textContent = '';
+  const unreadCount = notifications.filter(n => !Number(n.readMs || 0)).length;
+  $('notifReadAll').hidden = unreadCount === 0;
+  if (!notifications.length) {
+    box.append(el('p', 'Пока нет новых анкет. Когда клиент заполнит ссылку, уведомление появится здесь.', 'notifEmpty'));
+    return;
+  }
+  for (const n of notifications) {
+    const isRead = Number(n.readMs || 0) > 0;
+    const btn = el('button', '', 'notifItem ' + (isRead ? 'read' : 'unread'));
+    btn.type = 'button';
+    btn.append(el('span', '', 'notifDot'));
+    const body = el('div', '', 'notifBody');
+    const title = n.name || n.tag || ('Анкета № ' + n.id);
+    body.append(el('strong', title));
+    const subParts = [];
+    if (n.name && n.tag) subParts.push(n.tag);
+    if (n.word) subParts.push('«' + n.word + '»');
+    if (subParts.length) body.append(el('span', subParts.join(' · ')));
+    let timeText = fmtRelTime(Number(n.createdMs || 0));
+    if (isRead) {
+      const leftH = Math.max(1, Math.ceil((24 * 3600000 - (Date.now() - Number(n.readMs))) / 3600000));
+      timeText = (timeText ? timeText + ' · ' : '') + 'просмотрено (уйдёт через ~' + leftH + ' ч)';
+    }
+    body.append(el('div', timeText, 'notifTime'));
+    btn.append(body);
+    btn.onclick = () => onClickNotif(n);
+    box.append(btn);
+  }
+}
+
+async function onClickNotif(n) {
+  const wasUnread = !Number(n.readMs || 0);
+  if (wasUnread) {
+    n.readMs = Date.now();
+    renderBell();
+    gasCall('studioReadNotif', token, { id: n.id }).then(res => {
+      if (res && Array.isArray(res.notifications)) { notifications = res.notifications; renderBell(); }
+    }).catch(() => {});
+  }
+  $('notifsModal').close();
+  const target = orders.find(o => o.id === n.id || (n.ref && o.ref === n.ref));
+  if (target) {
+    openOrderModal(target, false);
+  } else {
+    $('toast').textContent = 'Заявка не найдена — возможно, она уже удалена.';
+  }
+}
+
+$('bellBtn').onclick = () => { renderNotifsList(); $('notifsModal').showModal(); };
+$('dismissNotifs').onclick = () => $('notifsModal').close();
+$('notifReadAll').onclick = async () => {
+  const now = Date.now();
+  for (const n of notifications) { if (!Number(n.readMs || 0)) n.readMs = now; }
+  renderBell();
+  try {
+    const res = await gasCall('studioReadNotif', token, { all: true });
+    if (res && Array.isArray(res.notifications)) { notifications = res.notifications; renderBell(); }
+  } catch {}
 };
 
 /* ==================== ПРОЧИЕ ДЕЙСТВИЯ ==================== */
