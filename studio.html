@@ -84,7 +84,7 @@ button:disabled{opacity:.58;cursor:not-allowed}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.tableWrap:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 button:hover:not(:disabled){border-color:var(--wine)}
 select{appearance:none;padding-right:34px;background:#fffefa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23635952' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center/12px}
-.primary,button[aria-pressed=true]:not(.stBtn):not(.segBtn){background:var(--wine);border-color:var(--wine);color:white}
+.primary,button[aria-pressed=true]:not(.stBtn):not(.segBtn):not(.starBtn){background:var(--wine);border-color:var(--wine);color:white}
 .primary{padding:11px 18px;font-weight:600}
 h1,h2,h3,p{margin:0;font-weight:500}
 h1,h2,h3{font-family:var(--serif);letter-spacing:-.035em;line-height:1.06}
@@ -155,6 +155,13 @@ tr:nth-child(3n+3) .initial{background:#eee8d9;color:#70562b}
 .payPill b{font-weight:700}
 .payEmpty{font-size:13px;color:#998f87}
 .yearTag{display:inline-block;font-size:11px;font-weight:600;color:#6c4b37;background:#f3e9df;border-radius:10px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.prioTag{display:inline-block;font-size:11px;font-weight:700;color:#7a5310;background:#fbecc4;border:1px solid #e3c474;border-radius:10px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+tr.prioRow{background:#fdf8ec}
+tr.prioRow:hover{background:#faf1dc}
+.starBtn{min-width:36px;min-height:36px;width:36px;height:36px;padding:0;display:inline-grid;place-items:center;border:1px solid #dfd8cf;border-radius:9px;background:#fffefa;color:#b2a493;font-size:18px;line-height:1;flex:none;transition:all .14s}
+.starBtn:hover{border-color:#d1a646;color:#b88318;background:#fef6df}
+.starBtn.on{background:#fae9b8;border-color:#d4a744;color:#9e6c09}
+.segBtn.gold.on{background:#b8821d;border-color:#b8821d;color:#fff}
 /* 3 кнопки быстрого статуса (Новая · В работе · Готово) */
 .statusCell{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .stGroup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:1;min-width:0}
@@ -267,6 +274,7 @@ dd img{display:block;width:100%;max-width:190px;border-radius:8px;margin-top:7px
   .statusCell{gap:6px}
   .stBtn{min-height:40px;font-size:13px;padding:6px 5px}
   .trashBtn{min-width:38px;min-height:40px;width:38px;height:40px}
+  .starBtn{min-width:40px;min-height:40px;width:40px;height:40px}
   table.reserveMode td:nth-child(2){order:2;color:var(--ink);font-size:14px}
   table.reserveMode td:nth-child(3){order:3;color:var(--muted);font-weight:400;font-size:13.5px}
   table.reserveMode td:nth-child(4){order:4;text-align:left;font-weight:500;color:var(--ink)}
@@ -402,6 +410,14 @@ dd img{display:block;width:100%;max-width:190px;border-radius:8px;margin-top:7px
       <div class="segGroup two" id="categoryGroup">
         <button type="button" class="segBtn" data-cat="hand">Ручная вышивка</button>
         <button type="button" class="segBtn" data-cat="batch">Машинная · Принт</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <span class="fieldLabel">Приоритет (для списка Резерва)</span>
+      <div class="segGroup two" id="priorityGroup">
+        <button type="button" class="segBtn" data-prio="">Обычный</button>
+        <button type="button" class="segBtn gold" data-prio="high">★ Приоритет (25к+)</button>
       </div>
     </div>
 
@@ -2815,6 +2831,7 @@ let period = year + '-' + String(new Date().getMonth() + 1).padStart(2, '0');
 let activeOrder = null;
 let modalState = 0;
 let modalCategory = 'hand';
+let modalPriority = '';
 let modalPeriodMode = 'month';
 let modalMovingFromReserve = false;
 let deleteTarget = null;
@@ -3235,13 +3252,14 @@ function showList() {
     const rank = p => (/^\d{4}-\d{2}$/.test(p || '') ? '0_' + p : (p === RESERVE ? '2_res' : '1_none'));
     list.sort((a, b) => rank(a.period).localeCompare(rank(b.period)) || (a.due || '9999').localeCompare(b.due || '9999') || a.id - b.id);
   } else if (isRes) {
-    list.sort((a, b) => a.id - b.id);
+    list.sort((a, b) => (b.priority === 'high' ? 1 : 0) - (a.priority === 'high' ? 1 : 0) || a.id - b.id);
   } else {
     list.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || b.id - a.id);
   }
 
+  const prioCount = isRes ? list.filter(o => o.priority === 'high').length : 0;
   $('totals').textContent = isRes
-    ? nword(list.length, 'человек в резерве', 'человека в резерве', 'человек в резерве')
+    ? (nword(list.length, 'человек в резерве', 'человека в резерве', 'человек в резерве') + (prioCount ? ' · ★ ' + prioCount + ' в приоритете' : ''))
     : nword(people(list), 'заказчик', 'заказчика', 'заказчиков') + ' · ' + nword(list.length, 'заказ', 'заказа', 'заказов');
   $('empty').hidden = Boolean(list.length);
   $('empty').textContent = (q || filter) ? 'На этот запрос ничего не нашлось.' : (isRes ? 'В резерве пока пусто.' : 'Здесь пока нет заказов.');
@@ -3260,12 +3278,13 @@ function showList() {
 
   $('list').replaceChildren();
   for (const o of list) {
-    const tr = el('tr', '');
+    const tr = el('tr', '', (isRes && o.priority === 'high') ? 'prioRow' : '');
     const cell = el('th', ''); cell.scope = 'row';
     const body = el('div', '', 'person');
     const text = el('div', '');
     const display = o.name || o.tag || o.phone || o.city || ('Заявка № ' + o.id);
     const nameBtn = el('button', display); nameBtn.type = 'button'; text.append(nameBtn);
+    if (o.priority === 'high') nameBtn.append(el('span', '★ Приоритет', 'prioTag'));
     if ((o.note || '').includes('На 2027')) nameBtn.append(el('span', 'На 2027', 'yearTag'));
 
     const metaBits = [];
@@ -3284,9 +3303,15 @@ function showList() {
       const wordTd = el('td', o.word || '—');
       const actTd = el('td', '');
       const wrap = el('div', '', 'statusCell');
+      const star = el('button', o.priority === 'high' ? '★' : '☆', 'starBtn' + (o.priority === 'high' ? ' on' : ''));
+      star.type = 'button';
+      star.title = o.priority === 'high' ? 'Убрать приоритет' : 'В приоритет (поднять вверх)';
+      star.setAttribute('aria-label', star.title + ' · ' + display);
+      star.setAttribute('aria-pressed', String(o.priority === 'high'));
+      star.onclick = e => { e.stopPropagation(); togglePriority(o); };
       const move = el('button', 'В заказы →', 'moveBtn'); move.type = 'button';
       move.onclick = e => { e.stopPropagation(); openOrderModal(o, true); };
-      wrap.append(move, trashButton(o, display));
+      wrap.append(star, move, trashButton(o, display));
       actTd.append(wrap);
       tr.append(cell, phTd, cityTd, wordTd, actTd);
     } else {
@@ -3336,6 +3361,40 @@ function showList() {
 /* ==================== ЕДИНАЯ КАРТОЧКА (ПРОСМОТР + РЕДАКТИРОВАНИЕ + ДОБАВЛЕНИЕ) ==================== */
 const mFields = ['name', 'city', 'tag', 'phone', 'prepay', 'remain', 'word', 'due', 'note', 'to'];
 
+async function togglePriority(o) {
+  const prevPrio = o.priority || '';
+  const prevRev = o.revision;
+  const nextPrio = prevPrio === 'high' ? '' : 'high';
+  o.priority = nextPrio;
+  safeSet(STORE_CACHE, JSON.stringify(orders));
+  render();
+  $('toast').textContent = '';
+  try {
+    const res = await gasCall('studioSave', token, {
+      id: o.id, revision: prevRev, priority: nextPrio, editDetails: false
+    });
+    o.revision = res.revision;
+    safeSet(STORE_CACHE, JSON.stringify(orders));
+    $('toast').textContent = nextPrio === 'high' ? 'Поднято в приоритет ★' : 'Приоритет снят.';
+  } catch (err) {
+    o.priority = prevPrio;
+    render();
+    $('toast').textContent = 'Не удалось сохранить приоритет. Проверьте интернет.';
+  }
+}
+
+function setModalPriority(p) {
+  modalPriority = p === 'high' ? 'high' : '';
+  for (const b of $('priorityGroup').children) {
+    const on = b.dataset.prio === modalPriority;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  }
+}
+for (const b of $('priorityGroup').children) {
+  b.onclick = () => setModalPriority(b.dataset.prio);
+}
+
 function setModalCategory(cat) {
   modalCategory = cat === 'batch' ? 'batch' : 'hand';
   for (const b of $('categoryGroup').children) {
@@ -3371,6 +3430,7 @@ function openOrderModal(o, moveFromReserve) {
   modalMovingFromReserve = Boolean(moveFromReserve);
   modalState = o ? o.state : 0;
   setModalCategory(o ? (o.category || 'hand') : page);
+  setModalPriority(o ? (o.priority || '') : '');
   draftRef = o ? o.ref : makeClientRef();
   $('orderError').textContent = '';
 
@@ -3476,7 +3536,7 @@ $('orderForm').onsubmit = async e => {
   const nextPeriod = modalPeriodMode === 'reserve'
     ? RESERVE
     : (modalPeriodMode === 'month' ? ($('mYear').value + '-' + $('mMonth').value) : '');
-  const payload = { state: modalState, period: nextPeriod, category: modalCategory, ref: draftRef };
+  const payload = { state: modalState, period: nextPeriod, category: modalCategory, priority: modalPriority, ref: draftRef };
   for (const k of mFields) payload[k] = $('m' + k).value.trim();
   if (!payload.name && !payload.tag && !payload.phone) {
     $('orderError').textContent = 'Укажите имя, ник или телефон.';
