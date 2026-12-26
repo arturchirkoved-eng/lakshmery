@@ -145,8 +145,8 @@ body:has(dialog[open]){overflow:hidden}
 .vsCap small{font-size:12px;color:var(--quiet);line-height:1.35;display:block}
 .vsChk{width:19px;height:19px;min-width:19px;border-radius:999px;border:1.5px solid #cbbeb8;display:grid;place-items:center;font-size:11px;font-weight:700;color:transparent;line-height:1}
 .vsCard[aria-pressed=true] .vsChk{background:var(--wine);border-color:var(--wine);color:#fff}
-.caseBox{height:76px;width:100%;display:grid;place-items:center;background:#1a1715;color:#f7f2ec;font:600 27px/1 var(--serif);letter-spacing:.01em}
-.caseBox.caps{letter-spacing:.08em;font-size:24px}
+.caseBox{height:76px;width:100%;display:grid;place-items:center;background:#1a1715;color:#f7f2ec;font:600 24px/1 Manrope,Arial,sans-serif;letter-spacing:.01em}
+.caseBox.caps{letter-spacing:.06em;font-size:21px}
 /* Шаг 4: аккордеон */
 .accList{display:flex;flex-direction:column;gap:10px}
 .accItem{border:1px solid var(--line);border-radius:14px;background:#fffefa;overflow:hidden}
@@ -164,7 +164,8 @@ body:has(dialog[open]){overflow:hidden}
 .accBody .houses{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .accBody .houses button{padding-inline:6px;border-radius:12px}
 .accBody .houses button:last-child{grid-column:1/-1}
-.tipBox{margin-top:14px;padding:12px 14px;border:1px solid #e2d1cd;border-left:3px solid var(--wine);border-radius:12px;background:#f8f2ee;color:var(--ink);font-size:13.5px;line-height:1.45}
+.tipBox{display:flex;align-items:flex-start;gap:10px;margin:0 0 16px;padding:12px 14px;border:1px solid #dfc5c4;border-radius:12px;background:#f8f0ee;color:var(--ink);font-size:13.5px;line-height:1.45}
+.tipBang{width:24px;height:24px;min-width:24px;border-radius:999px;background:var(--wine);color:#fff;font-size:14px;font-weight:700;display:inline-grid;place-items:center;line-height:1;margin-top:1px}
 #two .primary{margin-top:12px}
 input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffefa;padding:12px 14px;resize:vertical;font-size:max(1rem,1em);min-width:0;min-height:48px}
 input::placeholder,textarea::placeholder{color:#837b75}
@@ -352,8 +353,8 @@ details .field{margin-top:6px}
 <section hidden id="three" aria-label="Шаг 4: сюжеты в буквах">
 <h1 tabindex="-1">Что вышить в буквах?</h1>
 <p id="motifHelp">Нажимайте на каждый пункт по очереди.</p>
+<div class="tipBox" role="note"><span class="tipBang" aria-hidden="true">!</span><span>Если вам понравились какие-то определённые детали в моих вышивках — пришлите, пожалуйста, скриншоты в личку.</span></div>
 <div class="accList" id="accList"></div>
-<div class="tipBox">Если вам понравились какие-то определённые детали в моих вышивках — пришлите, пожалуйста, скриншоты в личку.</div>
 <button type="button" class="primary" id="next3">Дальше</button>
 </section>
 
@@ -373,6 +374,7 @@ details .field{margin-top:6px}
 <section hidden id="five" aria-label="Анкета отправлена">
 <div class="heart" role="img" aria-label="Вышитое сердечко с Хогвартсом и совой, которая несёт письмо"></div>
 <h1 tabindex="-1">Спасибо за ответы!</h1>
+<p>Счастлива создавать для вас нечто особенное</p>
 </section>
 <noscript>Для выбора ответов включите JavaScript или просто напишите мне в чате, кому нужна вышивка и что на ней хочется увидеть.</noscript>
 </main>
