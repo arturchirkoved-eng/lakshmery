@@ -83,7 +83,9 @@ button{background:none;border:none;padding:0;cursor:pointer;-webkit-tap-highligh
 button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 button:active{opacity:.77}
 button:disabled{opacity:.58;cursor:not-allowed}
-.back{justify-self:start;font-size:14px;color:var(--quiet)}
+.back{justify-self:start;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 13px 0 10px;border-radius:999px;border:1px solid var(--line);background:#fffefa;font-size:13.5px;font-weight:600;color:var(--wine);line-height:1;transition:background-color .15s,border-color .15s}
+.back:hover{background:#f5e9e6;border-color:var(--wine)}
+.backArrow{font-size:15px;line-height:1;transform:translateY(-.5px)}
 .photo{display:block;background-color:#e6e1da;background-repeat:no-repeat}
 .cover{background:var(--portrait) center/cover no-repeat;aspect-ratio:3/4;border-radius:18px;margin:0 auto;width:100%;max-width:clamp(155px,calc(75svh - 308px),366px)}
 h1,h2,p{margin:0}
@@ -126,27 +128,23 @@ body:has(dialog[open]){overflow:hidden}
 .work[aria-pressed=true] .photo{outline:2px solid var(--wine);outline-offset:2px}
 .work[aria-pressed=true] .photo:after{content:'✓';position:absolute;bottom:7px;right:6px;background:white;color:var(--wine);width:23px;height:23px;border-radius:100%;line-height:23px;font-size:13px;font-weight:700}
 #trust{display:block;width:100%;margin-top:10px;border-radius:12px;min-height:48px}
-/* Шаг 3: два простых выбора */
-.qBlock{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.qBlock:last-of-type{border-bottom:0;margin-bottom:8px;padding-bottom:4px}
-.qTitle{font-size:16px;font-weight:600;margin:0 0 3px;display:flex;align-items:center;gap:8px;color:var(--ink)}
-.qNum{width:22px;height:22px;min-width:22px;border-radius:999px;background:var(--wine);color:#fff;font-size:12px;display:inline-grid;place-items:center;font-weight:700}
-.qHint{font-size:13.5px;color:var(--quiet);margin:0 0 11px!important}
-.vsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-.vsCard{position:relative;border:1.5px solid var(--line);border-radius:14px;background:#fffefa;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;min-height:0}
-.vsCard[aria-pressed=true]{border-color:var(--wine);background:#fdf5f3;box-shadow:0 0 0 1.5px rgba(113,56,61,.18)}
-.vsPhotoWrap{position:relative;width:100%;aspect-ratio:124/92;background:#141211}
+/* Шаг 3: две работы рядом + пункты под каждой */
+.exclBox{display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;padding:11px 13px;border:1px solid #dfc5c4;border-radius:12px;background:#f8f0ee;color:var(--ink);font-size:13px;line-height:1.42}
+.exclIcon{width:22px;height:22px;min-width:22px;border-radius:999px;background:var(--wine);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center;line-height:1;margin-top:1px}
+.bothNote{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:8px 11px;border-radius:10px;background:#f5e9e6;border:1px solid #d9b6b5;color:var(--wine);font-size:13px;font-weight:600;line-height:1.3;text-align:center}
+.pickGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pickCard{border:1px solid var(--line);border-radius:14px;background:#fffefa;overflow:hidden;display:flex;flex-direction:column}
+.pickCard.hasPick{border-color:#c79a9d;box-shadow:0 2px 10px rgba(113,56,61,.08)}
+.vsPhotoWrap{position:relative;width:100%;aspect-ratio:124/88;background:#141211}
 .vsPhoto{display:block;width:100%;height:100%;background-color:#141211;background-repeat:no-repeat;background-position:center;background-size:contain}
 .vsZoomBtn{position:absolute;bottom:5px;right:5px;min-height:26px;min-width:26px;width:26px;height:26px;padding:0;border-radius:999px;background:rgba(24,20,18,.72);color:#fff;font-size:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3)}
 .vsZoomBtn:hover{background:rgba(113,56,61,.92)}
-.vsCap{padding:10px 10px 11px;display:flex;flex-direction:column;gap:4px;flex:1}
-.vsCapRow{display:flex;align-items:center;justify-content:space-between;gap:5px}
-.vsCap b{font-size:14.5px;font-weight:600;line-height:1.2;color:var(--ink)}
-.vsCap small{font-size:12px;color:var(--quiet);line-height:1.35;display:block}
-.vsChk{width:19px;height:19px;min-width:19px;border-radius:999px;border:1.5px solid #cbbeb8;display:grid;place-items:center;font-size:11px;font-weight:700;color:transparent;line-height:1}
-.vsCard[aria-pressed=true] .vsChk{background:var(--wine);border-color:var(--wine);color:#fff}
-.caseBox{height:76px;width:100%;display:grid;place-items:center;background:#1a1715;color:#f7f2ec;font:600 24px/1 Manrope,Arial,sans-serif;letter-spacing:.01em}
-.caseBox.caps{letter-spacing:.06em;font-size:21px}
+.pickList{padding:8px;display:flex;flex-direction:column;gap:6px}
+.pickItem{width:100%;min-height:40px;text-align:left;display:flex;align-items:flex-start;gap:7px;padding:8px 8px;border-radius:10px;border:1px solid #e3ded7;background:#fff;color:var(--ink);font-size:12.5px;line-height:1.3;transition:background-color .14s,border-color .14s}
+.pickItem:hover{border-color:#b78d91}
+.pickItem[aria-pressed=true]{border-color:var(--wine);background:#f7ece9;color:#4f2226;font-weight:500}
+.pickChk{flex:none;width:16px;height:16px;min-width:16px;border-radius:5px;border:1.5px solid #c5b8b1;display:grid;place-items:center;font-size:10px;font-weight:700;color:transparent;background:#fff;line-height:1;margin-top:1px}
+.pickItem[aria-pressed=true] .pickChk{background:var(--wine);border-color:var(--wine);color:#fff}
 /* Шаг 4: аккордеон */
 .accList{display:flex;flex-direction:column;gap:10px}
 .accItem{border:1px solid var(--line);border-radius:14px;background:#fffefa;overflow:hidden}
@@ -163,7 +161,6 @@ body:has(dialog[open]){overflow:hidden}
 .accOwn .field{margin-top:2px}
 .accBody .houses{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .accBody .houses button{padding-inline:6px;border-radius:12px}
-.accBody .houses button:last-child{grid-column:1/-1}
 .tipBox{display:flex;align-items:flex-start;gap:10px;margin:0 0 16px;padding:12px 14px;border:1px solid #dfc5c4;border-radius:12px;background:#f8f0ee;color:var(--ink);font-size:13.5px;line-height:1.45}
 .tipBang{width:24px;height:24px;min-width:24px;border-radius:999px;background:var(--wine);color:#fff;font-size:14px;font-weight:700;display:inline-grid;place-items:center;line-height:1;margin-top:1px}
 #two .primary{margin-top:12px}
@@ -253,15 +250,15 @@ details .field{margin-top:6px}
 </head>
 <body data-invite=""><script>document.body.dataset.invite=new URLSearchParams(location.search).get("b")||"";</script>
 <main>
-<header><button type="button" id="back" class="back" hidden>Назад</button><span id="space"></span><span class="brand">lakshmery</span><span class="count" id="count" aria-live="polite"></span></header>
+<header><button type="button" id="back" class="back" hidden><span class="backArrow" aria-hidden="true">←</span><span>Назад</span></button><span id="space"></span><span class="brand">lakshmery</span><span class="count" id="count" aria-live="polite"></span></header>
 <div class="track" role="presentation" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <section class="intro" id="one" aria-label="Шаг 1: для кого вышивка">
 <div class="photo cover" role="img" aria-label="Аделя в бордовом свитшоте с вышивкой «ЛевиОса»"></div>
 <div>
 <div class="greeting">
-<p class="hello">Привет! Я Аделя, рисую нитками.</p>
-<p class="welcome">Буду рада создать для&nbsp;вас<br>волшебную вышивку.</p>
+<p class="hello">Привет! Я Аделя, рисую нитками</p>
+<p class="welcome">Буду рада создать для&nbsp;вас<br>волшебную вышивку</p>
 </div>
 <h1 tabindex="-1">Для кого <em>вышивка?</em></h1>
 <div class="pair">
@@ -283,7 +280,7 @@ details .field{margin-top:6px}
 
 <section hidden id="words" aria-label="Шаг 2: надпись">
 <h1 id="wordTitle" tabindex="-1">Какая будет <em>надпись?</em></h1>
-<p>Выберите один вариант или напишите свой.</p>
+<p>Выберите один вариант или напишите свой</p>
 <div id="inscription" role="group" aria-labelledby="wordTitle"></div>
 <div id="customBox" hidden>
 <label class="field" for="customText">Как написать на ткани?</label>
@@ -293,59 +290,15 @@ details .field{margin-top:6px}
 </section>
 
 <section hidden id="two" aria-label="Шаг 3: стиль вышивки">
-<h1 tabindex="-1">Какой стиль вышивки ближе?</h1>
-<p>Ответьте на 2 коротких вопроса.</p>
-
-<div class="qBlock">
-  <div class="qTitle"><span class="qNum">1</span> Цвета и свобода рисунка</div>
-  <p class="qHint">Сдержанно внутри букв или ярко с деталями вокруг?</p>
-  <div class="vsGrid" id="styleGrid">
-    <div class="vsCard" role="button" tabindex="0" data-style="Спокойная" aria-pressed="false">
-      <div class="vsPhotoWrap">
-        <span class="vsPhoto" id="calmPhoto"></span>
-        <button type="button" class="vsZoomBtn" data-zoom="calm" aria-label="Увеличить фото: Спокойная">⤢</button>
-      </div>
-      <div class="vsCap">
-        <div class="vsCapRow"><b>Спокойная</b><span class="vsChk" aria-hidden="true">✓</span></div>
-        <small>Сдержанная гамма, все детали внутри букв</small>
-      </div>
-    </div>
-    <div class="vsCard" role="button" tabindex="0" data-style="Яркая" aria-pressed="false">
-      <div class="vsPhotoWrap">
-        <span class="vsPhoto" id="brightPhoto"></span>
-        <button type="button" class="vsZoomBtn" data-zoom="bright" aria-label="Увеличить фото: Яркая">⤢</button>
-      </div>
-      <div class="vsCap">
-        <div class="vsCapRow"><b>Яркая</b><span class="vsChk" aria-hidden="true">✓</span></div>
-        <small>Более яркие цвета, детали вылетают из букв. В окружении можно добавить звёзды, свечи по вашему желанию</small>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="qBlock">
-  <div class="qTitle"><span class="qNum">2</span> Как написать слово</div>
-  <p class="qHint">Первая заглавная или все заглавные?</p>
-  <div class="vsGrid" id="caseGrid">
-    <button type="button" class="vsCard" data-case="Первая заглавная" aria-pressed="false">
-      <div class="caseBox" id="caseTitle">Всегда</div>
-      <div class="vsCap">
-        <div class="vsCapRow"><b>Первая заглавная</b><span class="vsChk" aria-hidden="true">✓</span></div>
-      </div>
-    </button>
-    <button type="button" class="vsCard" data-case="Все заглавные" aria-pressed="false">
-      <div class="caseBox caps" id="caseCaps">ВСЕГДА</div>
-      <div class="vsCap">
-        <div class="vsCapRow"><b>Все заглавные</b><span class="vsChk" aria-hidden="true">✓</span></div>
-      </div>
-    </button>
-  </div>
-</div>
+<h1 tabindex="-1">Что нравится в этих работах?</h1>
+<div class="exclBox" role="note"><span class="exclIcon" aria-hidden="true">✦</span><span>Это примеры для ориентира — точных повторов я не делаю, чтобы у вас была эксклюзивная вышивка</span></div>
+<div class="bothNote" role="note">Можно выбирать пункты сразу в обеих работах</div>
+<div class="pickGrid" id="pickGrid"></div>
 
 <dialog id="gallery" closedby="any" aria-label="Пример вышивки">
 <div class="top"><span id="caption"></span><button type="button" id="dismiss" aria-label="Закрыть">×</button></div>
 <div id="full" role="img"></div>
-<div class="bottom"><button type="button" id="prev" class="choice">Назад</button><button type="button" id="choose" class="primary">Выбрать</button><button type="button" id="nextPhoto" class="choice">Далее</button></div>
+<div class="bottom"><button type="button" id="prev" class="choice">Назад</button><button type="button" id="nextPhoto" class="choice">Далее</button></div>
 </dialog>
 <button type="button" class="other" id="trust" aria-pressed="false">На ваш вкус</button>
 <button type="button" class="primary" id="next2">Дальше</button>
@@ -353,23 +306,23 @@ details .field{margin-top:6px}
 
 <section hidden id="three" aria-label="Шаг 4: сюжеты в буквах">
 <h1 tabindex="-1">Что вышить в буквах?</h1>
-<p id="motifHelp">Нажимайте на каждый пункт по очереди.</p>
-<div class="tipBox" role="note"><span class="tipBang" aria-hidden="true">!</span><span>Если вам понравились какие-то определённые детали в моих вышивках — пришлите, пожалуйста, скриншоты в личку.</span></div>
+<p id="motifHelp">Нажимайте на каждый пункт по очереди</p>
+<div class="tipBox" role="note"><span class="tipBang" aria-hidden="true">!</span><span>Если вам понравились какие-то определённые детали в моих вышивках — пришлите, пожалуйста, скриншоты в личку</span></div>
 <div class="accList" id="accList"></div>
 <button type="button" class="primary" id="next3">Дальше</button>
 </section>
 
 <section hidden id="four" aria-label="Шаг 5: срок и контакт">
 <h1 tabindex="-1">К какому дню подготовить вышивку?</h1>
-<p>Если это подарок к празднику, укажите день, к которому хотите его получить.</p>
+<p>Если это подарок к празднику, укажите день, к которому хотите его получить</p>
 <div id="time" class="chips" role="group" aria-label="Срок"></div>
 <div id="dateBox" hidden><label class="field" for="date">Желаемая дата</label><input id="date" name="date" type="date"></div>
 <label class="field" for="contact">Ваш ник в Instagram</label>
 <input id="contact" name="contact" autocomplete="off" placeholder="@example" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="contactHelp" required enterkeyhint="done">
-<p class="small" id="contactHelp">По нему я найду нашу переписку.</p>
+<p class="small" id="contactHelp">По нему я найду нашу переписку</p>
 <div class="hp-field" aria-hidden="true"><label for="website">Сайт</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <button type="button" id="finish" class="primary">Отправить анкету</button>
-<p id="result" role="status" aria-live="polite" class="note">Я использую ответы для обсуждения вашей вышивки.</p>
+<p id="result" role="status" aria-live="polite" class="note">Я использую ответы для обсуждения вашей вышивки</p>
 </section>
 
 <section hidden id="five" aria-label="Анкета отправлена">
@@ -401,20 +354,20 @@ const screens = [...document.querySelectorAll('section')];
 const inviteToken = document.body.dataset.invite || '';
 let step = 0, gift = false, openAcc = 'Герои';
 const formOpenedAt = Date.now();
-let pickedStyle = ''; // 'Спокойная' | 'Яркая' | ''
-let pickedCase = '';  // 'Первая заглавная' | 'Все заглавные' | ''
+let pickedStyleItems = new Set();
+let lastStyleLang = '';
 let noteVal = '';
 
 const motifs = {
   'Герои': ['Гарри','Рон','Гермиона','Драко','Полумна','Снейп','Хагрид','Добби','Сириус','Макгонагалл','Букля','Дамблдор'],
   'Детали': ['Хогвартс','Хогвартс-экспресс','Закатное небо','Снитч','Патронус Гарри','Снейп и лань','Дары Смерти','Карта Мародёров','Палочка','Маховик времени'],
-  'Факультет': ['Гриффиндор','Слизерин','Когтевран','Пуффендуй','Не знаю']
+  'Факультет': ['Гриффиндор','Слизерин','Когтевран','Пуффендуй']
 };
 const accOrder = [
-  { key: 'Герои', title: '1. Герои' },
-  { key: 'Детали', title: '2. Детали и фон' },
-  { key: 'Факультет', title: '3. Факультет' },
-  { key: 'Пожелания', title: '4. Особые пожелания' }
+  { key: 'Герои', title: 'Герои' },
+  { key: 'Детали', title: 'Детали' },
+  { key: 'Факультет', title: 'Факультет' },
+  { key: 'Пожелания', title: 'Особые пожелания' }
 ];
 const data = { inscription: [], motif: [], time: [] };
 const customOption = 'Мой вариант';
@@ -440,23 +393,123 @@ function isEnglishMode() {
   return false;
 }
 
-function activeStyleWorkIndices() {
-  // Always: work0 (calm) / work2 (bright). Всегда: work4 (calm) / work5 (bright).
-  return isEnglishMode() ? { calm: 0, bright: 2, word: 'Always' } : { calm: 4, bright: 5, word: 'Всегда' };
+function activeStyleConfig() {
+  const isEn = isEnglishMode();
+  if (isEn) {
+    return {
+      lang: 'en',
+      word: 'Always',
+      cards: [
+        {
+          id: 'left',
+          work: 0,
+          label: 'Пример 1 · Always',
+          items: [
+            { k: 'en_in', t: 'Все детали внутри букв' },
+            { k: 'en_calm', t: 'Спокойная цветовая гамма' },
+            { k: 'en_capA', t: 'Первая заглавная «A»' }
+          ]
+        },
+        {
+          id: 'right',
+          work: 2,
+          label: 'Пример 2 · Always',
+          items: [
+            { k: 'en_bright', t: 'Яркая цветовая гамма' },
+            { k: 'en_out', t: 'Вылетающие детали за границы букв' },
+            { k: 'en_stars', t: 'Звёзды / свечи на фоне' }
+          ]
+        }
+      ]
+    };
+  }
+  return {
+    lang: 'ru',
+    word: 'Всегда',
+    cards: [
+      {
+        id: 'left',
+        work: 4,
+        label: 'Пример 1 · Всегда',
+        items: [
+          { k: 'ru_in', t: 'Все детали внутри букв' },
+          { k: 'ru_stars', t: 'Звёзды на фоне' },
+          { k: 'ru_capV', t: 'Первая заглавная «В»' }
+        ]
+      },
+      {
+        id: 'right',
+        work: 5,
+        label: 'Пример 2 · Всегда',
+        items: [
+          { k: 'ru_bright', t: 'Яркая цветовая гамма' },
+          { k: 'ru_out', t: 'Вылетающие детали за границы букв' },
+          { k: 'ru_sunset', t: 'Закатное небо' }
+        ]
+      }
+    ]
+  };
 }
 
 function syncStep3Preview() {
-  const m = activeStyleWorkIndices();
-  $('calmPhoto').style.backgroundImage = 'var(--work' + m.calm + ')';
-  $('brightPhoto').style.backgroundImage = 'var(--work' + m.bright + ')';
-  $('caseTitle').textContent = m.word;
-  $('caseCaps').textContent = m.word.toUpperCase();
-  for (const el of $('styleGrid').children) {
-    el.setAttribute('aria-pressed', String(el.dataset.style === pickedStyle));
+  const cfg = activeStyleConfig();
+  if (lastStyleLang && lastStyleLang !== cfg.lang) {
+    pickedStyleItems.clear();
   }
-  for (const el of $('caseGrid').children) {
-    el.setAttribute('aria-pressed', String(el.dataset.case === pickedCase));
-  }
+  lastStyleLang = cfg.lang;
+  const host = $('pickGrid');
+  host.textContent = '';
+  cfg.cards.forEach(card => {
+    const anyOn = card.items.some(it => pickedStyleItems.has(it.k));
+    const elCard = document.createElement('div');
+    elCard.className = 'pickCard' + (anyOn ? ' hasPick' : '');
+
+    const pWrap = document.createElement('div');
+    pWrap.className = 'vsPhotoWrap';
+    const photo = document.createElement('span');
+    photo.className = 'vsPhoto';
+    photo.style.backgroundImage = 'var(--work' + card.work + ')';
+    const zBtn = document.createElement('button');
+    zBtn.type = 'button';
+    zBtn.className = 'vsZoomBtn';
+    zBtn.textContent = '⤢';
+    zBtn.setAttribute('aria-label', 'Увеличить фото');
+    zBtn.onclick = e => {
+      e.stopPropagation();
+      viewWork(card.id);
+      $('gallery').showModal();
+    };
+    pWrap.append(photo, zBtn);
+
+    const list = document.createElement('div');
+    list.className = 'pickList';
+    card.items.forEach(it => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pickItem';
+      btn.dataset.key = it.k;
+      const isOn = pickedStyleItems.has(it.k);
+      btn.setAttribute('aria-pressed', String(isOn));
+      const chk = document.createElement('span');
+      chk.className = 'pickChk';
+      chk.setAttribute('aria-hidden', 'true');
+      chk.textContent = '✓';
+      const txt = document.createElement('span');
+      txt.textContent = it.t;
+      btn.append(chk, txt);
+      btn.onclick = () => {
+        if (pickedStyleItems.has(it.k)) pickedStyleItems.delete(it.k);
+        else {
+          pickedStyleItems.add(it.k);
+          flag($('trust'), false);
+        }
+        syncStep3Preview();
+      };
+      list.append(btn);
+    });
+    elCard.append(pWrap, list);
+    host.append(elCard);
+  });
 }
 
 function flag(el, v) { el.setAttribute('aria-pressed', String(Boolean(v))); }
@@ -621,62 +674,20 @@ function renderAccordion() {
 Object.keys(choices).forEach(k => fill(k, choices[k], ['inscription', 'time'].includes(k)));
 syncStep3Preview();
 
-// Выбор стиля и регистра на шаге 3
-function toggleStyleCard(val) {
-  pickedStyle = (pickedStyle === val) ? '' : val;
-  if (pickedStyle) flag($('trust'), false);
-  syncStep3Preview();
-}
-for (const card of $('styleGrid').children) {
-  card.onclick = e => {
-    if (e.target.closest('.vsZoomBtn')) return;
-    toggleStyleCard(card.dataset.style);
-  };
-  card.onkeydown = e => {
-    if (e.target.closest('.vsZoomBtn')) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStyleCard(card.dataset.style); }
-  };
-}
-for (const card of $('caseGrid').children) {
-  card.onclick = () => {
-    const val = card.dataset.case;
-    pickedCase = (pickedCase === val) ? '' : val;
-    if (pickedCase) flag($('trust'), false);
-    syncStep3Preview();
-  };
-}
-
-// Lightbox для увеличения фото (Спокойная / Яркая)
-let zoomWhich = 'calm';
+// Lightbox для увеличения фото (без лишних подписей «Спокойная/Яркая»)
+let zoomWhich = 'left';
 function viewWork(which) {
   zoomWhich = which;
-  const m = activeStyleWorkIndices();
-  const idx = which === 'bright' ? m.bright : m.calm;
-  const label = which === 'bright' ? 'Яркая' : 'Спокойная';
-  const on = pickedStyle === label;
-  $('caption').textContent = label + ' · ' + m.word;
-  $('full').style.backgroundImage = 'var(--work' + idx + ')';
-  $('full').setAttribute('aria-label', label);
-  $('choose').textContent = on ? 'Выбрано ✓' : 'Выбрать';
-  flag($('choose'), on);
+  const cfg = activeStyleConfig();
+  const card = cfg.cards.find(c => c.id === which) || cfg.cards[0];
+  $('caption').textContent = card.label;
+  $('full').style.backgroundImage = 'var(--work' + card.work + ')';
+  $('full').setAttribute('aria-label', card.label);
 }
-document.querySelectorAll('.vsZoomBtn').forEach(btn => {
-  btn.onclick = e => {
-    e.stopPropagation();
-    viewWork(btn.dataset.zoom);
-    $('gallery').showModal();
-  };
-});
 $('dismiss').onclick = () => $('gallery').close();
-$('prev').onclick = $('nextPhoto').onclick = () => viewWork(zoomWhich === 'calm' ? 'bright' : 'calm');
-$('choose').onclick = () => {
-  pickedStyle = zoomWhich === 'bright' ? 'Яркая' : 'Спокойная';
-  flag($('trust'), false);
-  syncStep3Preview();
-  viewWork(zoomWhich);
-};
+$('prev').onclick = $('nextPhoto').onclick = () => viewWork(zoomWhich === 'left' ? 'right' : 'left');
 $('gallery').onkeydown = e => {
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') viewWork(zoomWhich === 'calm' ? 'bright' : 'calm');
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') viewWork(zoomWhich === 'left' ? 'right' : 'left');
 };
 if (!('closedBy' in HTMLDialogElement.prototype)) {
   $('gallery').addEventListener('click', event => {
@@ -705,7 +716,7 @@ $('fromWords').onclick = () => {
   const field = $('customText');
   if (data.inscription[0] === customOption && !field.value.trim()) {
     field.setAttribute('aria-invalid', 'true');
-    field.setCustomValidity('Напишите свою надпись или выберите готовую.');
+    field.setCustomValidity('Напишите свою надпись или выберите готовую');
     field.reportValidity();
     field.focus();
     return;
@@ -717,7 +728,7 @@ $('customText').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.
 $('trust').onclick = () => {
   const next = $('trust').getAttribute('aria-pressed') !== 'true';
   flag($('trust'), next);
-  if (next) { pickedStyle = ''; pickedCase = ''; syncStep3Preview(); }
+  if (next) { pickedStyleItems.clear(); syncStep3Preview(); }
 };
 
 function show(n, focus) {
@@ -730,8 +741,8 @@ function show(n, focus) {
   if (n === 2) syncStep3Preview();
   if (n === 3) {
     $('motifHelp').textContent = gift
-      ? 'Нажимайте на каждый пункт — выберите то, что любит получатель подарка.'
-      : 'Нажимайте на каждый пункт по очереди.';
+      ? 'Нажимайте на каждый пункт — выберите то, что любит получатель подарка'
+      : 'Нажимайте на каждый пункт по очереди';
     renderAccordion();
   }
   if (n === 5) { $('back').hidden = true; $('space').hidden = false; }
@@ -771,6 +782,18 @@ function isValidContact(s) {
   return /^@[A-Za-z0-9_.]{1,30}$/.test(s) || /^\+?\d[\d\s\-()]{6,20}$/.test(s);
 }
 
+function selectedStyleText() {
+  if ($('trust').getAttribute('aria-pressed') === 'true') return 'На ваш вкус';
+  const cfg = activeStyleConfig();
+  const out = [];
+  cfg.cards.forEach(c => {
+    c.items.forEach(it => {
+      if (pickedStyleItems.has(it.k)) out.push(it.t);
+    });
+  });
+  return out.join(', ');
+}
+
 function answers() {
   const recipient = $('name').value.trim();
   const tag = normalizeClientTag($('contact').value);
@@ -780,9 +803,7 @@ function answers() {
     to: gift ? (recipient || 'В подарок') : 'Для себя',
     gift: gift,
     word: data.inscription[0] === customOption ? $('customText').value.trim() : (data.inscription[0] || ''),
-    style: $('trust').getAttribute('aria-pressed') === 'true'
-      ? 'На ваш вкус'
-      : [pickedStyle, pickedCase].filter(Boolean).join(', '),
+    style: selectedStyleText(),
     why: '',
     heroes: selections('Герои').join(', '),
     details: selections('Детали').join(', '),
@@ -802,26 +823,26 @@ function handleSubmitError(code) {
   const res = $('result');
   res.classList.add('error');
   if (code === 'contact') {
-    res.textContent = 'Проверьте ник в Instagram (например, @example) или номер телефона.';
+    res.textContent = 'Проверьте ник в Instagram (например, @example) или номер телефона';
     pending = null;
     unlockFields();
     $('contact').setAttribute('aria-invalid', 'true');
     $('contact').focus();
   } else if (code === 'date') {
-    res.textContent = 'Проверьте желаемую дату.';
+    res.textContent = 'Проверьте желаемую дату';
     pending = null;
     unlockFields();
     $('date').setAttribute('aria-invalid', 'true');
     $('date').focus();
   } else if (code === 'cooldown') {
-    res.textContent = 'Вы уже отправили анкету недавно. Если нужно что-то дополнить, напишите мне в личные сообщения.';
+    res.textContent = 'Вы уже отправили анкету недавно. Если нужно что-то дополнить, напишите мне в личные сообщения';
     pending = null;
   } else if (code === 'busy') {
-    res.textContent = 'Сейчас много заявок. Попробуйте через пару минут или напишите мне в личные сообщения.';
+    res.textContent = 'Сейчас много заявок. Попробуйте через пару минут или напишите мне в личные сообщения';
   } else if (code === 'denied') {
-    res.textContent = 'Ссылка на анкету устарела. Напишите мне в личные сообщения — пришлю новую.';
+    res.textContent = 'Ссылка на анкету устарела. Напишите мне в личные сообщения — пришлю новую';
   } else {
-    res.textContent = 'Не удалось подтвердить отправку. Проверьте интернет и повторите. Если не получается, напишите мне в личные сообщения.';
+    res.textContent = 'Не удалось подтвердить отправку. Проверьте интернет и повторите. Если не получается, напишите мне в личные сообщения';
   }
   $('finish').disabled = false;
   $('finish').textContent = pending ? 'Повторить отправку' : 'Отправить анкету';
@@ -854,7 +875,7 @@ $('finish').onclick = () => {
   }
   if (data.time.includes('К определённой дате') && (!$('date').value || !$('date').validity.valid)) {
     $('date').setAttribute('aria-invalid', 'true');
-    $('date').setCustomValidity('Выберите сегодняшнюю или будущую дату.');
+    $('date').setCustomValidity('Выберите сегодняшнюю или будущую дату');
     $('date').reportValidity();
     $('date').focus();
     return;
